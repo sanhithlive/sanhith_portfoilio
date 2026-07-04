@@ -72,6 +72,12 @@
                         </li>
 
                         <li class="nav__item">
+                            <a href="#certifications" class="nav__link">
+                                <i class="uil uil-award nav__icon"></i> Certs
+                            </a>
+                        </li>
+
+                        <li class="nav__item">
                             <a href="#contact" class="nav__link">
                                 <i class="uil uil-message nav__icon"></i> Contact
                             </a>
@@ -137,12 +143,15 @@
                         </div>
 
                         <div class="home__data">
+                            <div class="open-to-work-badge">
+                                <span class="otw-dot"></span> Open to Opportunities
+                            </div>
                             <h1 class="home__title">Hi, I'm Sanhith</h1>
 
-                            <h3 class="home__subtitle">💻 🎸 ☕️ 🧠 ❤️</h3>
+                            <h3 class="home__subtitle"><span id="typed-text"></span><span class="typed-cursor">|</span></h3>
                             
                             <p class="home__description">
-                                | Data Science | Software Engineering | Artificial Intelligence| MachineLearning
+                                Data Science &bull; AI Engineering &bull; Machine Learning &bull; Computer Vision
                             </p>
                             
                             <a href="#contact" class="button button--flex">
@@ -173,20 +182,20 @@
 
                     <div class="about__data">
                         <p class="about__description">
-                            With 6 Months of experience in ML, I design, develop, and deploy cutting-edge software and AI solutions, specializing in MedTech and beyond. 
-                            I’ve led cross-functional teams, translating business goals into actionable Data & AI strategies that deliver results. 
-                            Skilled in Python, C++, Java, and deep learning frameworks, I build scalable, high-performance systems. 
-                            If you’re looking for someone to drive impactful projects, let’s connect!
+                            B.Tech CSE student at Saveetha Engineering, Chennai, passionate about building real-world AI solutions.
+                            I design, develop, and deploy intelligent systems in the domains of Computer Vision, NLP, and Generative AI.
+                            Skilled in Python, SQL, TensorFlow, and cloud platforms (AWS, GCP, Azure), I turn data into decisions.
+                            Currently interning as a Data Scientist at NUNC Systems — let's build something impactful together!
                         </p>
 
                         <div class="about__info">
                             <div>
-                                <span class="about__info-title">06</span>
-                                <span class="about__info-name">Months XP</span>
+                                <span class="about__info-title">1+</span>
+                                <span class="about__info-name">Year XP</span>
                             </div>
 
                             <div>
-                                <span class="about__info-title">10+</span>
+                                <span class="about__info-title">12+</span>
                                 <span class="about__info-name">Projects</span>
                             </div>
 
@@ -194,7 +203,7 @@
                                 <span class="about__info-title">02</span>
                                 <span class="about__info-name">Companies</span>
                             </div>
-                        </div>
+                        </div></div>
 
                         <div class="about__buttons">
                             <a href="./image/sanhith_resume (4).pdf" download class="button button--flex">
@@ -202,9 +211,40 @@
                             </a>
                         </div>
 
-                        <!-- GitHub Stats -->
-                        <div class="github-stats" style="margin-top: var(--mb-2);">
-                            <img src="https://github-readme-stats.vercel.app/api?username=sanhith30&show_icons=true&theme=transparent&hide_border=true&title_color=6366f1&icon_color=6366f1&text_color=444" alt="GitHub Stats" style="max-width: 100%; height: auto;">
+                        <!-- GitHub Stats — native card -->
+                        <div class="ghstats-card" id="gh-stats-card">
+                            <div class="ghstats-header">
+                                <i class="uil uil-github-alt ghstats-logo"></i>
+                                <div>
+                                    <span class="ghstats-name">Sanhith Thikkavarapu</span>
+                                    <span class="ghstats-handle">@sanhith30</span>
+                                </div>
+                                <a href="https://github.com/sanhith30" target="_blank" class="ghstats-profile-btn">
+                                    View Profile <i class="uil uil-external-link-alt"></i>
+                                </a>
+                            </div>
+                            <div class="ghstats-grid">
+                                <div class="ghstats-stat">
+                                    <span class="ghstats-value" id="gh-repos">–</span>
+                                    <span class="ghstats-label"><i class="uil uil-book-alt"></i> Repos</span>
+                                </div>
+                                <div class="ghstats-stat">
+                                    <span class="ghstats-value" id="gh-stars">–</span>
+                                    <span class="ghstats-label"><i class="uil uil-star"></i> Stars</span>
+                                </div>
+                                <div class="ghstats-stat">
+                                    <span class="ghstats-value" id="gh-followers">–</span>
+                                    <span class="ghstats-label"><i class="uil uil-users-alt"></i> Followers</span>
+                                </div>
+                                <div class="ghstats-stat">
+                                    <span class="ghstats-value" id="gh-following">–</span>
+                                    <span class="ghstats-label"><i class="uil uil-user-plus"></i> Following</span>
+                                </div>
+                            </div>
+                            <div class="ghstats-contrib-bar" title="Contribution activity">
+                                <div class="ghstats-contrib-fill" id="gh-contrib-fill"></div>
+                            </div>
+                            <span class="ghstats-contrib-label">Active on GitHub · Open Source</span>
                         </div>
 
                     </div>
@@ -259,7 +299,7 @@
                                     <span class="qualification__subtitle">Maths, Physics, Chemistry,| SR Junior College, India</span>
                                     <div class="qualification__calendar">
                                         <i class="uil uil-calendar-alt"></i>
-                                        2017
+                                        2023
                                     </div>
                                 </div>
                             </div>
@@ -270,7 +310,7 @@
                                     <span class="qualification__subtitle">State Board of Secondary Education AP | Ratnam High School, Ap ,India</span>
                                     <div class="qualification__calendar">
                                         <i class="uil uil-calendar-alt"></i>
-                                        2015
+                                        2021
                                     </div>
                                 </div>
     
@@ -449,7 +489,7 @@
                                 <div class="skills__data">
                                     <div class="skills__titles">
                                         <h3 class="skills__name">Computer Vision</h3>
-                                        <span class="skills__number">95%</span>
+                                        <span class="skills__number">80%</span>
                                     </div>
                                     <div class="skills__bar">
                                         <span class="skills__percentage skills__cv"></span>
@@ -459,27 +499,27 @@
                                 <div class="skills__data">
                                     <div class="skills__titles">
                                         <h3 class="skills__name">Generative AI</h3>
-                                        <span class="skills__number">95%</span>
+                                        <span class="skills__number">75%</span>
                                     </div>
                                     <div class="skills__bar">
-                                        <span class="skills__percentage skills__nlp"></span>
+                                        <span class="skills__percentage skills__genai"></span>
                                     </div>
                                 </div>
     
                                 <div class="skills__data">
                                     <div class="skills__titles">
                                         <h3 class="skills__name">Natural Language Processing</h3>
-                                        <span class="skills__number">95%</span>
+                                        <span class="skills__number">78%</span>
                                     </div>
                                     <div class="skills__bar">
-                                        <span class="skills__percentage skills__nlp"></span>
+                                        <span class="skills__percentage skills__nlp2"></span>
                                     </div>
                                 </div>
 
                                 <div class="skills__data">
                                     <div class="skills__titles">
                                         <h3 class="skills__name">Signal Processing</h3>
-                                        <span class="skills__number">90%</span>
+                                        <span class="skills__number">65%</span>
                                     </div>
                                     <div class="skills__bar">
                                         <span class="skills__percentage skills__ap"></span>
@@ -489,7 +529,7 @@
                                 <div class="skills__data">
                                     <div class="skills__titles">
                                         <h3 class="skills__name">Probability & Statistics</h3>
-                                        <span class="skills__number">90%</span>
+                                        <span class="skills__number">72%</span>
                                     </div>
                                     <div class="skills__bar">
                                         <span class="skills__percentage skills__ps"></span>
@@ -499,7 +539,7 @@
                                 <div class="skills__data">
                                     <div class="skills__titles">
                                         <h3 class="skills__name">Data Analytics & Visualization</h3>
-                                        <span class="skills__number">85%</span>
+                                        <span class="skills__number">82%</span>
                                     </div>
                                     <div class="skills__bar">
                                         <span class="skills__percentage skills__dav"></span>
@@ -508,8 +548,8 @@
 
                                 <div class="skills__data">
                                     <div class="skills__titles">
-                                        <h3 class="skills__name">Frameworks & Libraries </h3>
-                                        <span class="skills__number">90%</span>
+                                        <h3 class="skills__name">ML Frameworks & Libraries</h3>
+                                        <span class="skills__number">85%</span>
                                     </div>
                                     <div class="skills__bar">
                                         <span class="skills__percentage skills__frameworks"></span>
@@ -536,7 +576,7 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">Python</h3>
-                                            <span class="skills__number">95%</span>
+                                            <span class="skills__number">90%</span>
                                         </div>
                                         <div class="skills__bar">
                                             <span class="skills__percentage skills__python"></span>
@@ -546,7 +586,7 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">SQL</h3>
-                                            <span class="skills__number">95%</span>
+                                            <span class="skills__number">80%</span>
                                         </div>
                                         <div class="skills__bar">
                                             <span class="skills__percentage skills__sql"></span>
@@ -556,7 +596,7 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">C++/C</h3>
-                                            <span class="skills__number">90%</span>
+                                            <span class="skills__number">70%</span>
                                         </div>
                                         <div class="skills__bar">
                                             <span class="skills__percentage skills__cpp"></span>
@@ -566,7 +606,7 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">Java</h3>
-                                            <span class="skills__number">90%</span>
+                                            <span class="skills__number">65%</span>
                                         </div>
                                         <div class="skills__bar">
                                             <span class="skills__percentage skills__java"></span>
@@ -592,7 +632,7 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">GPU & Distributed Computing</h3>
-                                            <span class="skills__number">90%</span>
+                                            <span class="skills__number">65%</span>
                                         </div>
                                         <div class="skills__bar">
                                             <span class="skills__percentage skills__gpu"></span>
@@ -602,7 +642,7 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">Amazon Web Services</h3>
-                                            <span class="skills__number">85%</span>
+                                            <span class="skills__number">60%</span>
                                         </div>
                                         <div class="skills__bar">
                                             <span class="skills__percentage skills__aws"></span>
@@ -612,7 +652,7 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">Google Cloud Platform</h3>
-                                            <span class="skills__number">85%</span>
+                                            <span class="skills__number">60%</span>
                                         </div>
                                         <div class="skills__bar">
                                             <span class="skills__percentage skills__gcp"></span>
@@ -622,10 +662,10 @@
                                     <div class="skills__data">
                                         <div class="skills__titles">
                                             <h3 class="skills__name">Microsoft Azure</h3>
-                                            <span class="skills__number">85%</span>
+                                            <span class="skills__number">55%</span>
                                         </div>
                                         <div class="skills__bar">
-                                            <span class="skills__percentage skills__aws"></span>
+                                            <span class="skills__percentage skills__azure"></span>
                                         </div>
                                     </div>
                                 </div>
@@ -1078,7 +1118,7 @@
                                     <br>
                                 </div>
                                 <a href="https://github.com/Sanhith30/Data-Science-And-ML-Projects/tree/main/Fake%20News%20Detection" class="button button--flex button--small portfolio__button">
-                                    In Dev
+                                    View
                                     <i class="uil uil-arrow-right button__icon"></i>
                                 </a>
                             </div>
@@ -1179,108 +1219,323 @@
 
                     <div class="swiper-pagination"></div>
                 </div>
-                <!-- Main Projects Section -->
-  <h3 class="project-category"> Main Projects (End-to-End Solutions)</h3>
-  <div class="projects-grid">
-    <div class="project-card">
-      <img src="./image/project-03.png" alt="Blinkit Sales Data" />
-      <div class="project-info">
-        <h3>Blinkit Sales Data</h3>
-        <p>End-to-end analysis with Python, SQL, Power BI, and Excel to uncover sales insights.</p>
-        <div class="tech-badges" style="margin: 0.5rem 0;">
-          <span class="tech-badge">Python</span>
-          <span class="tech-badge">SQL</span>
-          <span class="tech-badge">Power BI</span>
-          <span class="tech-badge">Excel</span>
-        </div>
-        <a href="https://github.com/Sanhith30/Blinkit-Sales-Data" target="_blank">View Project</a>
-      </div>
-    </div>
+                <!-- ───── Main Projects (Redesigned) ───── -->
+                <div class="mp-section">
+                    <div class="mp-header">
+                        <span class="mp-label">End-to-End Solutions</span>
+                        <h3 class="mp-title">Main Projects</h3>
+                    </div>
 
-   
+                    <div class="mp-bento">
 
-    <div class="project-card">
-      <img src="./image/oral_ulcer_ai.svg" alt="Oral Ulcer AI App" />
-      <div class="project-info">
-        <span class="live-demo-badge">
-          <i class="uil uil-bolt"></i> Live Demo
-        </span>
-        <h3>Oral Ulcer AI App</h3>
-        <p>Deep learning app that detects and classifies oral ulcers from images for early, accessible health screening.</p>
-        <div class="tech-badges" style="margin: 0.5rem 0;">
-          <span class="tech-badge">Python</span>
-          <span class="tech-badge">TensorFlow</span>
-          <span class="tech-badge">Deep Learning</span>
-          <span class="tech-badge">OpenCV</span>
-        </div>
-        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-          <a href="https://sanhith30.github.io/Sanhith_PDD_app/" target="_blank" style="flex: 1;">Live Demo</a>
-          <a href="https://github.com/Sanhith30/Sanhith_PDD_app" target="_blank" style="flex: 1; background: transparent; color: var(--first-color); border: 1px solid var(--first-color);">GitHub</a>
-        </div>
-      </div>
-    </div>
+                        <!-- FEATURED card (large) -->
+                        <div class="mp-card mp-card--featured">
+                            <div class="mp-card__number">01</div>
+                            <div class="mp-card__img-wrap">
+                                <img src="./image/oral_ulcer_ai.svg" alt="Oral Ulcer AI App" class="mp-card__img">
+                            </div>
+                            <div class="mp-card__body">
+                                <span class="mp-live-dot"><span></span> Live</span>
+                                <h3 class="mp-card__title">Oral Ulcer AI App</h3>
+                                <p class="mp-card__desc">Deep learning app that detects and classifies oral ulcers from images for early, accessible health screening using CNNs.</p>
+                                <div class="mp-card__tags">
+                                    <span class="mp-tag">Python</span>
+                                    <span class="mp-tag">TensorFlow</span>
+                                    <span class="mp-tag">Deep Learning</span>
+                                    <span class="mp-tag">OpenCV</span>
+                                </div>
+                                <div class="mp-card__actions">
+                                    <a href="https://sanhith30.github.io/Sanhith_PDD_app/" target="_blank" class="mp-btn mp-btn--primary">
+                                        <i class="uil uil-bolt"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/Sanhith30/Sanhith_PDD_app" target="_blank" class="mp-btn mp-btn--ghost">
+                                        <i class="uil uil-github-alt"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
 
-    <div class="project-card">
-      <img src="./image/multi_agent_chatbot.svg" alt="Multi-Agent Chatbot" />
-      <div class="project-info">
-        <h3>Multi-Agent Chatbot</h3>
-        <p>LLM-orchestrated system where specialized agents collaborate to plan, retrieve, and respond to complex queries.</p>
-        <div class="tech-badges" style="margin: 0.5rem 0;">
-          <span class="tech-badge">LangChain</span>
-          <span class="tech-badge">Python</span>
-          <span class="tech-badge">GPT-4</span>
-          <span class="tech-badge">Vector DB</span>
-        </div>
-        <a href="https://github.com/Sanhith30/Multi-agent_chatbot" target="_blank">View Project</a>
-      </div>
-    </div>
+                        <!-- Right-side accent grid -->
+                        <div class="mp-accent-grid">
 
-    <div class="project-card">
-      <img src="./image/meeting_intelligence.svg" alt="Sunny AI Meeting Intelligence" />
-      <div class="project-info">
-        <h3>Sunny AI Meeting Intelligence</h3>
-        <p>AI meeting assistant that transcribes, summarizes, and extracts action items from conversations in real time.</p>
-        <div class="tech-badges" style="margin: 0.5rem 0;">
-          <span class="tech-badge">NLP</span>
-          <span class="tech-badge">Speech-to-Text</span>
-          <span class="tech-badge">Python</span>
-          <span class="tech-badge">LLM</span>
-        </div>
-        <a href="https://github.com/Sanhith30/sunny-ai-meeting-intelligence" target="_blank">View Project</a>
-      </div>
-    </div>
+                            <div class="mp-card mp-card--accent">
+                                <div class="mp-card__number">02</div>
+                                <img src="./image/multi_agent_chatbot.svg" alt="Multi-Agent Chatbot" class="mp-card__img mp-card__img--sm">
+                                <h4 class="mp-card__title">Multi-Agent Chatbot</h4>
+                                <p class="mp-card__desc">LLM-orchestrated system where specialized agents collaborate to plan, retrieve, and respond to complex queries.</p>
+                                <div class="mp-card__tags">
+                                    <span class="mp-tag">LangChain</span>
+                                    <span class="mp-tag">GPT-4</span>
+                                    <span class="mp-tag">Vector DB</span>
+                                </div>
+                                <a href="https://github.com/Sanhith30/Multi-agent_chatbot" target="_blank" class="mp-btn mp-btn--ghost mp-btn--sm">
+                                    <i class="uil uil-arrow-right"></i> View
+                                </a>
+                            </div>
 
-    <div class="project-card">
-      <img src="./image/analytics_dashboard.svg" alt="RideSense AI - Uber Analytics Dashboard" />
-      <div class="project-info">
-        <h3>RideSense AI Dashboard</h3>
-        <p>Interactive analytics dashboard surfacing Uber ride trends, demand patterns, and pricing insights.</p>
-        <div class="tech-badges" style="margin: 0.5rem 0;">
-          <span class="tech-badge">Python</span>
-          <span class="tech-badge">Pandas</span>
-          <span class="tech-badge">Plotly</span>
-          <span class="tech-badge">Streamlit</span>
-        </div>
-        <a href="https://github.com/Sanhith30/ridesense-ai-uber-analytics-dashboard" target="_blank">View Project</a>
-      </div>
-    </div>
+                            <div class="mp-card mp-card--accent">
+                                <div class="mp-card__number">03</div>
+                                <img src="./image/project-03.png" alt="Blinkit Sales Data" class="mp-card__img mp-card__img--sm">
+                                <h4 class="mp-card__title">Blinkit Sales Data</h4>
+                                <p class="mp-card__desc">End-to-end sales analytics with Python, SQL, Power BI and Excel to surface actionable business insights.</p>
+                                <div class="mp-card__tags">
+                                    <span class="mp-tag">Python</span>
+                                    <span class="mp-tag">SQL</span>
+                                    <span class="mp-tag">Power BI</span>
+                                </div>
+                                <a href="https://github.com/Sanhith30/Blinkit-Sales-Data" target="_blank" class="mp-btn mp-btn--ghost mp-btn--sm">
+                                    <i class="uil uil-arrow-right"></i> View
+                                </a>
+                            </div>
 
-    <div class="project-card">
-      <img src="./image/summarization_platform.svg" alt="Summarization Platform" />
-      <div class="project-info">
-        <h3>Summarization Platform</h3>
-        <p>End-to-end NLP/LLM platform that condenses long documents into concise, accurate summaries.</p>
-        <div class="tech-badges" style="margin: 0.5rem 0;">
-          <span class="tech-badge">NLP</span>
-          <span class="tech-badge">Transformers</span>
-          <span class="tech-badge">BART/T5</span>
-          <span class="tech-badge">Python</span>
-        </div>
-        <a href="https://github.com/Sanhith30/summarization-platform" target="_blank">View Project</a>
-      </div>
-    </div>
-  </div>
+                            <div class="mp-card mp-card--accent">
+                                <div class="mp-card__number">04</div>
+                                <img src="./image/meeting_intelligence.svg" alt="Sunny AI" class="mp-card__img mp-card__img--sm">
+                                <h4 class="mp-card__title">Sunny AI Meeting Intelligence</h4>
+                                <p class="mp-card__desc">AI assistant that transcribes, summarises, and extracts action items from meetings in real time.</p>
+                                <div class="mp-card__tags">
+                                    <span class="mp-tag">NLP</span>
+                                    <span class="mp-tag">LLM</span>
+                                    <span class="mp-tag">STT</span>
+                                </div>
+                                <a href="https://github.com/Sanhith30/sunny-ai-meeting-intelligence" target="_blank" class="mp-btn mp-btn--ghost mp-btn--sm">
+                                    <i class="uil uil-arrow-right"></i> View
+                                </a>
+                            </div>
+
+                            <div class="mp-card mp-card--accent">
+                                <div class="mp-card__number">05</div>
+                                <img src="./image/analytics_dashboard.svg" alt="RideSense AI" class="mp-card__img mp-card__img--sm">
+                                <h4 class="mp-card__title">RideSense AI Dashboard</h4>
+                                <p class="mp-card__desc">Interactive Uber analytics dashboard surfacing ride trends, demand patterns and pricing insights.</p>
+                                <div class="mp-card__tags">
+                                    <span class="mp-tag">Pandas</span>
+                                    <span class="mp-tag">Plotly</span>
+                                    <span class="mp-tag">Streamlit</span>
+                                </div>
+                                <a href="https://github.com/Sanhith30/ridesense-ai-uber-analytics-dashboard" target="_blank" class="mp-btn mp-btn--ghost mp-btn--sm">
+                                    <i class="uil uil-arrow-right"></i> View
+                                </a>
+                            </div>
+
+                            <div class="mp-card mp-card--accent">
+                                <div class="mp-card__number">06</div>
+                                <img src="./image/summarization_platform.svg" alt="Summarization Platform" class="mp-card__img mp-card__img--sm">
+                                <h4 class="mp-card__title">Summarization Platform</h4>
+                                <p class="mp-card__desc">End-to-end NLP/LLM platform that condenses long documents into concise, accurate summaries.</p>
+                                <div class="mp-card__tags">
+                                    <span class="mp-tag">Transformers</span>
+                                    <span class="mp-tag">BART/T5</span>
+                                    <span class="mp-tag">NLP</span>
+                                </div>
+                                <a href="https://github.com/Sanhith30/summarization-platform" target="_blank" class="mp-btn mp-btn--ghost mp-btn--sm">
+                                    <i class="uil uil-arrow-right"></i> View
+                                </a>
+                            </div>
+
+                        </div><!-- /mp-accent-grid -->
+
+                    </div><!-- /mp-bento -->
+                </div><!-- /mp-section -->
 </section>
+
+            <!-- Certifications Section -->
+            <section class="section" id="certifications">
+                <h2 class="section__title">Certifications</h2>
+                <span class="section__subtitle">13 industry credentials — Salesforce, Oracle, Google &amp; more</span>
+                
+                <!-- Category tabs -->
+                <div class="cert-tabs-container container">
+                    <button class="cert-tab-btn active" data-filter="all">All (13)</button>
+                    <button class="cert-tab-btn" data-filter="ai-cloud">AI &amp; Cloud</button>
+                    <button class="cert-tab-btn" data-filter="data-sql">Data &amp; SQL</button>
+                    <button class="cert-tab-btn" data-filter="dev">Development</button>
+                </div>
+
+                <div class="certs-grid container">
+
+                    <!-- Salesforce -->
+                    <div class="cert-card" data-category="ai-cloud">
+                        <div class="cert-icon cert-icon--sf"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Salesforce Certified Agentforce Specialist</h4>
+                            <span class="cert-issuer">Salesforce</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">AI Agents</span>
+                                <span class="cert-tag">Agentforce</span>
+                            </span>
+                            <span class="cert-meta">Issued Dec 2025 &nbsp;·&nbsp; ID: 7240905</span>
+                        </div>
+                    </div>
+
+                    <!-- Google -->
+                    <div class="cert-card" data-category="data-sql">
+                        <div class="cert-icon cert-icon--google"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Google Cloud Data Analytics Certificate</h4>
+                            <span class="cert-issuer">Google</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">Data Analytics</span>
+                                <span class="cert-tag">GCP</span>
+                            </span>
+                            <span class="cert-meta">Issued Nov 2025 &nbsp;·&nbsp; Expires Nov 2028</span>
+                        </div>
+                    </div>
+
+                    <!-- Oracle DS -->
+                    <div class="cert-card" data-category="ai-cloud data-sql">
+                        <div class="cert-icon cert-icon--oracle"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Oracle Certified Data Science Professional</h4>
+                            <span class="cert-issuer">Oracle</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">Data Science</span>
+                                <span class="cert-tag">OCI</span>
+                            </span>
+                            <span class="cert-meta">Issued Sep 2025 &nbsp;·&nbsp; ID: 100873657OCI25DSOCP</span>
+                        </div>
+                    </div>
+
+                    <!-- Oracle Vector -->
+                    <div class="cert-card" data-category="ai-cloud data-sql">
+                        <div class="cert-icon cert-icon--oracle"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Oracle AI Vector Search Certified Professional</h4>
+                            <span class="cert-issuer">Oracle</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">Vector Search</span>
+                                <span class="cert-tag">AI</span>
+                            </span>
+                            <span class="cert-meta">Issued Sep 2025 &nbsp;·&nbsp; ID: 100873657DB23AIOCP</span>
+                        </div>
+                    </div>
+
+                    <!-- Oracle GenAI -->
+                    <div class="cert-card" data-category="ai-cloud">
+                        <div class="cert-icon cert-icon--oracle"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h4>
+                            <span class="cert-issuer">Oracle</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">GenAI</span>
+                                <span class="cert-tag">LLMs</span>
+                            </span>
+                            <span class="cert-meta">Issued Sep 2025 &nbsp;·&nbsp; ID: 100873657OCI25GAIOCP</span>
+                        </div>
+                    </div>
+
+                    <!-- Deloitte -->
+                    <div class="cert-card" data-category="data-sql">
+                        <div class="cert-icon cert-icon--forage"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Deloitte Australia — Data Analytics Job Simulation</h4>
+                            <span class="cert-issuer">Forage</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">Data Analytics</span>
+                            </span>
+                            <span class="cert-meta">Issued May 2025 &nbsp;·&nbsp; ID: EiHzL8XifdYePmHxD</span>
+                        </div>
+                    </div>
+
+                    <!-- Infosys Python -->
+                    <div class="cert-card" data-category="data-sql">
+                        <div class="cert-icon cert-icon--infosys"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Data Analysis with Python</h4>
+                            <span class="cert-issuer">Infosys Springboard</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">Python</span>
+                                <span class="cert-tag">Data Analysis</span>
+                            </span>
+                            <span class="cert-meta">Issued May 2025 &nbsp;·&nbsp; Expires May 2028</span>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn GenAI -->
+                    <div class="cert-card" data-category="ai-cloud">
+                        <div class="cert-icon cert-icon--linkedin"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">LinkedIn Learning — Generative AI</h4>
+                            <span class="cert-issuer">LinkedIn Learning</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">GenAI</span>
+                                <span class="cert-tag">AI</span>
+                            </span>
+                            <span class="cert-meta">Issued Mar 2025 &nbsp;·&nbsp; Expires Mar 2027</span>
+                        </div>
+                    </div>
+
+                    <!-- Oracle Java -->
+                    <div class="cert-card" data-category="dev">
+                        <div class="cert-icon cert-icon--oracle"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Oracle Certified Professional: Java SE 11 Developer</h4>
+                            <span class="cert-issuer">Oracle</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">Java</span>
+                                <span class="cert-tag">OCP</span>
+                            </span>
+                            <span class="cert-meta">Issued Jan 2025 &nbsp;·&nbsp; Expires Jan 2028</span>
+                        </div>
+                    </div>
+
+                    <!-- Oracle SQL -->
+                    <div class="cert-card" data-category="data-sql">
+                        <div class="cert-icon cert-icon--oracle"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Oracle Database SQL Certified Specialist</h4>
+                            <span class="cert-issuer">Oracle</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">SQL</span>
+                                <span class="cert-tag">MySQL</span>
+                            </span>
+                            <span class="cert-meta">Issued Oct 2024 &nbsp;·&nbsp; Expires Oct 2027</span>
+                        </div>
+                    </div>
+
+                    <!-- Coursera SQL -->
+                    <div class="cert-card" data-category="data-sql">
+                        <div class="cert-icon cert-icon--coursera"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Introduction to Structured Query Language (SQL)</h4>
+                            <span class="cert-issuer">University of Michigan &amp; Coursera</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">SQL</span>
+                                <span class="cert-tag">MySQL</span>
+                            </span>
+                            <span class="cert-meta">Issued Nov 2024 &nbsp;·&nbsp; Expires Nov 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Infosys Young Python -->
+                    <div class="cert-card" data-category="dev">
+                        <div class="cert-icon cert-icon--infosys"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Young Python Professional</h4>
+                            <span class="cert-issuer">Infosys Springboard</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">Python</span>
+                                <span class="cert-tag">OOP</span>
+                            </span>
+                            <span class="cert-meta">Issued May 2024 &nbsp;·&nbsp; Expires May 2027</span>
+                        </div>
+                    </div>
+
+                    <!-- NPTEL IoT -->
+                    <div class="cert-card" data-category="dev">
+                        <div class="cert-icon cert-icon--nptel"><i class="uil uil-award"></i></div>
+                        <div class="cert-body">
+                            <h4 class="cert-title">Introduction to Internet of Things</h4>
+                            <span class="cert-issuer">NPTEL</span>
+                            <span class="cert-tags">
+                                <span class="cert-tag">IoT</span>
+                            </span>
+                            <span class="cert-meta">Issued Apr 2024 &nbsp;·&nbsp; ID: NPTEL24CS35S563700136</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
 
             <section class="section" id="resume-download">
                 <h2 class="section__title">Resume</h2>
@@ -1292,7 +1547,7 @@
                         Download Resume (PDF) <i class="uil uil-file-download-alt button__icon"></i>
                     </a>
                     <p style="margin-top: 1rem; font-size: var(--small-font-size); color: var(--text-color-light);">
-                        Last updated: January 2025
+                        Last updated: July 2026
                     </p>
                 </div>
             </section>
@@ -1372,7 +1627,6 @@
                         <div class="form-status" id="form-status"></div>
                     </form>
                 </div>
-
             </section>
         </main>
 
@@ -1381,7 +1635,7 @@
                 <div class="footer__container container grid">
                     <div>
                         <h1 class="footer__title">Sanhith</h1>
-                        <span class="footer__subtitle"></span>
+                        <span class="footer__subtitle">Data Science &amp; AI Engineer</span>
                     </div>
 
                     <ul class="footer__links">
