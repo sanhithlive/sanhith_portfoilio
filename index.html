@@ -1546,7 +1546,7 @@
                     <a href="./image/sanhith_resume (4).pdf" download class="button button--flex">
                         Download Resume (PDF) <i class="uil uil-file-download-alt button__icon"></i>
                     </a>
-                    <p style="margin-top: 1rem; font-size: var(--small-font-size); color: var(--text-color-light);">
+                    <p style="margin-top: 1rem; font-size: var(--small-font-size); color: var(--text-color);">
                         Last updated: July 2026
                     </p>
                 </div>
@@ -1671,6 +1671,11 @@
 
         <script src="./js/swiper-bundle.min.js"></script>
 
+        <!-- Three.js Library for 3D Background -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+        <canvas id="three-bg-canvas"></canvas>
+
         <script src="./js/main.js"></script>
         <!-- 💬 Floating Chat Icon -->
 <div id="chat-icon" onclick="toggleChat()">
@@ -1685,6 +1690,15 @@
     <input type="text" id="user-input" placeholder="Type your question..." />
     <button onclick="askFAQ()">Send</button>
   </div>
+</div>
+
+<!-- Background Floating 3D Icons -->
+<div class="floating-shapes">
+    <div class="floating-shape shape-1"><i class="uil uil-brain"></i></div>
+    <div class="floating-shape shape-2"><i class="uil uil-brackets-curly"></i></div>
+    <div class="floating-shape shape-3"><i class="uil uil-database"></i></div>
+    <div class="floating-shape shape-4"><i class="uil uil-chart-bar"></i></div>
+    <div class="floating-shape shape-5"><i class="uil uil-award"></i></div>
 </div>
 
     </body>
