@@ -2265,7 +2265,7 @@ body.dark-theme .mp-card__img-wrap {
   display: inline-block;
   padding: 0.2rem 0.65rem;
   background: hsla(var(--hue-color), 92%, 85%, 0.35);
-  color: var(--first-color);
+  color: hsl(var(--hue-color), 69%, 40%); /* darker purple for contrast in light mode */
   font-size: 0.7rem;
   font-weight: var(--font-semi-bold);
   border-radius: 999px;
@@ -2555,7 +2555,7 @@ body.dark-theme .mp-card__img--sm {
   font-weight: var(--font-semi-bold);
   border-radius: 999px;
   background: hsla(var(--hue-color), 92%, 85%, 0.3);
-  color: var(--first-color);
+  color: hsl(var(--hue-color), 69%, 40%); /* darker purple for contrast in light mode */
   border: 1px solid hsla(var(--hue-color), 69%, 61%, 0.18);
 }
 
@@ -2566,10 +2566,14 @@ body.dark-theme .cert-tag {
 
 .cert-meta {
   font-size: 0.68rem;
-  color: var(--text-color-light);
+  color: var(--text-color); /* darker gray for light mode contrast */
   margin-top: auto;
   padding-top: 0.6rem;
   border-top: 1px dashed hsla(var(--hue-color), 40%, 70%, 0.18);
+}
+
+body.dark-theme .cert-meta {
+  color: var(--text-color-light); /* restore light gray in dark mode */
 }
 
 /* ================================================================
@@ -2876,3 +2880,111 @@ body.dark-theme .cert-tab-btn:hover {
     max-width: 1140px;
   }
 }
+
+
+/* ================================================================
+   BACKGROUND FLOATING 3D-LIKE ICONS
+   ================================================================ */
+.floating-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.floating-shape {
+  position: absolute;
+  font-size: 2.5rem;
+  color: var(--first-color);
+  opacity: 0.08;
+  filter: blur(1px);
+  will-change: transform;
+}
+
+/* Setup shapes at distinct coordinates with float animations */
+.shape-1 { top: 15%; left: 10%; animation: floatShape1 18s ease-in-out infinite alternate; }
+.shape-2 { top: 30%; right: 12%; animation: floatShape2 22s ease-in-out infinite alternate; }
+.shape-3 { bottom: 25%; left: 8%; animation: floatShape3 20s ease-in-out infinite alternate; }
+.shape-4 { bottom: 15%; right: 15%; animation: floatShape1 24s ease-in-out infinite alternate; }
+.shape-5 { top: 60%; left: 50%; animation: floatShape2 26s ease-in-out infinite alternate; }
+
+@keyframes floatShape1 {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-40px) rotate(15deg); }
+}
+
+@keyframes floatShape2 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-30px, -45px) rotate(-20deg); }
+}
+
+@keyframes floatShape3 {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(50px) scale(1.15); }
+}
+
+body.dark-theme .floating-shape {
+  color: var(--first-color-lighter);
+  opacity: 0.12;
+}
+
+/* ================================================================
+   THREE.JS 3D BACKGROUND CANVAS
+   ================================================================ */
+#three-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -3; /* place behind everything including floating shapes */
+  pointer-events: none;
+  background-color: transparent;
+  opacity: 0.85;
+}
+
+body.dark-theme #three-bg-canvas {
+  opacity: 0.95;
+}
+
+/* ================================================================
+   CONTACT FORM INPUTS — HIGH CONTRAST & DEPTH
+   ================================================================ */
+.contact__form-div {
+  background-color: var(--container-color);
+  border-radius: 0.75rem;
+  border: 1px solid var(--scroll-bar-color);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  z-index: 1; /* ensure it stays above Three.js canvas */
+}
+
+.contact__form-tag {
+  font-size: 0.75rem;
+  color: var(--text-color-light);
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: var(--font-medium);
+}
+
+.contact__form-input {
+  width: 100%;
+  background-color: transparent;
+  color: var(--title-color);
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  border: none;
+  outline: none;
+  padding: 0.25rem 0;
+  resize: none;
+}
+
+/* active state styling */
+.contact__form-div:focus-within {
+  border-color: var(--first-color);
+  box-shadow: 0 4px 12px hsla(var(--hue-color), 69%, 61%, 0.08);
+}
+
