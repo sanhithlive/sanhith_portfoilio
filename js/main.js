@@ -148,27 +148,157 @@ window.addEventListener('scroll', scrollActive)
 
 document.addEventListener("DOMContentLoaded", () => {
     const githubStarsElements = document.querySelectorAll(".github-stars");
+    const fetched = {}; // cache repo -> starCount
 
     githubStarsElements.forEach(element => {
         const repo = element.getAttribute("data-repo");
         const starsCountElement = element.querySelector(".stars-count");
+        if (!repo || !starsCountElement) return;
 
-        if (repo) {
-            fetch(`https://api.github.com/repos/${repo}`)
-                .then(response => response.json())
-                .then(data => {
-                    const starCount = data.stargazers_count || 0;
-                    starsCountElement.textContent = starCount;
-                })
-                .catch(error => {
-                    console.error(`Error fetching stars for ${repo}:`, error);
-                    starsCountElement.textContent = "N/A";
-                });
-        } else {
-            starsCountElement.textContent = "N/A";
+        // Check sessionStorage cache first
+        const cached = sessionStorage.getItem(`gh_stars_${repo}`);
+        if (cached !== null) {
+            starsCountElement.textContent = cached;
+            return;
         }
+
+        // If already fetching this repo, wait
+        if (fetched[repo] !== undefined) {
+            if (fetched[repo] === 'pending') {
+                // Will be updated when fetch resolves
+                element.setAttribute('data-waiting', 'true');
+            } else {
+                starsCountElement.textContent = fetched[repo];
+            }
+            return;
+        }
+
+        fetched[repo] = 'pending';
+        starsCountElement.textContent = '…';
+
+        fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { 'Accept': 'application/vnd.github.v3+json' }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        })
+        .then(data => {
+            const count = data.stargazers_count ?? 0;
+            fetched[repo] = count;
+            sessionStorage.setItem(`gh_stars_${repo}`, count);
+            // Update all elements waiting on this repo
+            document.querySelectorAll(`.github-stars[data-repo="${repo}"] .stars-count`).forEach(el => {
+                el.textContent = count;
+            });
+        })
+        .catch(() => {
+            fetched[repo] = '–';
+            document.querySelectorAll(`.github-stars[data-repo="${repo}"] .stars-count`).forEach(el => {
+                el.textContent = '–';
+            });
+        });
     });
 });
+
+/*==================== GITHUB PROFILE STATS CARD ====================*/
+document.addEventListener("DOMContentLoaded", () => {
+    const USERNAME = 'sanhith30';
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+    // Animate a number counting up
+    function countUp(id, target) {
+        const el = document.getElementById(id);
+        if (!el || isNaN(target)) return;
+        let start = 0;
+        const step = Math.ceil(target / 40);
+        const timer = setInterval(() => {
+            start = Math.min(start + step, target);
+            el.textContent = start;
+            if (start >= target) clearInterval(timer);
+        }, 30);
+    }
+
+    // Animate contribution bar to a % when card scrolls into view
+    function animateBar(pct) {
+        const fill = document.getElementById('gh-contrib-fill');
+        if (!fill) return;
+        setTimeout(() => { fill.style.width = pct + '%'; }, 400);
+    }
+
+    // Fetch user profile
+    fetch(`https://api.github.com/users/${USERNAME}`, {
+        headers: { 'Accept': 'application/vnd.github.v3+json' }
+    })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(user => {
+        countUp('gh-repos',     user.public_repos  ?? 0);
+        countUp('gh-followers', user.followers      ?? 0);
+        countUp('gh-following', user.following      ?? 0);
+        animateBar(Math.min(100, (user.public_repos / 50) * 100));
+
+        // Also fetch all repos to count total stars
+        return fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100`, {
+            headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+    })
+    .then(r => r.json())
+    .then(repos => {
+        if (!Array.isArray(repos)) return;
+        const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+        countUp('gh-stars', totalStars);
+    })
+    .catch(() => {
+        // No API access (local file:// or rate limit) — show dashes gracefully
+            ['gh-repos', 'gh-stars', 'gh-followers', 'gh-following'].forEach(id => set(id, '–'));
+        animateBar(72); // show a representative bar
+    });
+});
+
+/*==================== CERTIFICATIONS TAB FILTER ====================*/
+function initCertFilter() {
+    const tabBtns = document.querySelectorAll(".cert-tab-btn");
+    const certCards = document.querySelectorAll(".certs-grid .cert-card");
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            // Remove active class from all buttons
+            tabBtns.forEach(b => b.classList.remove("active"));
+            // Add active class to clicked button
+            btn.classList.add("active");
+
+            const filterValue = btn.getAttribute("data-filter");
+
+            certCards.forEach(card => {
+                const cardCategories = card.getAttribute("data-category") || "";
+                
+                if (filterValue === "all" || cardCategories.split(" ").includes(filterValue)) {
+                    card.style.display = "flex";
+                    // Trigger reflow for transition
+                    void card.offsetWidth;
+                    card.style.opacity = "1";
+                    card.style.transform = "scale(1)";
+                } else {
+                    card.style.opacity = "0";
+                    card.style.transform = "scale(0.85)";
+                    // Wait for fade transition before hiding
+                    setTimeout(() => {
+                        const currentActiveFilter = document.querySelector(".cert-tab-btn.active")?.getAttribute("data-filter") || "all";
+                        if (currentActiveFilter !== "all" && !cardCategories.split(" ").includes(currentActiveFilter)) {
+                            card.style.display = "none";
+                        }
+                    }, 280);
+                }
+            });
+        });
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCertFilter);
+} else {
+    initCertFilter();
+}
 
 /*==================== CHANGE BACKGROUND HEADER ====================*/ 
 function scrollHeader(){
@@ -214,6 +344,108 @@ themeButton.addEventListener('click', () => {
     localStorage.setItem('selected-theme', getCurrentTheme())
     localStorage.setItem('selected-icon', getCurrentIcon())
 })
+
+/*==================== TYPED TEXT ANIMATION ====================*/
+;(function() {
+    const el = document.getElementById('typed-text');
+    if (!el) return;
+
+    const phrases = [
+        'Data Scientist',
+        'AI Engineer',
+        'ML Enthusiast',
+        'Problem Solver',
+        'Python Developer',
+    ];
+
+    let phraseIdx = 0, charIdx = 0, isDeleting = false;
+    const TYPE_SPEED = 90, DELETE_SPEED = 45, PAUSE_BETWEEN = 1800;
+
+    function tick() {
+        const current = phrases[phraseIdx];
+        if (!isDeleting) {
+            el.textContent = current.slice(0, ++charIdx);
+            if (charIdx === current.length) {
+                isDeleting = true;
+                return setTimeout(tick, PAUSE_BETWEEN);
+            }
+        } else {
+            el.textContent = current.slice(0, --charIdx);
+            if (charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+            }
+        }
+        setTimeout(tick, isDeleting ? DELETE_SPEED : TYPE_SPEED);
+    }
+    setTimeout(tick, 600);
+})();
+
+/*==================== SCROLL REVEAL ANIMATIONS ====================*/
+;(function() {
+    const revealItems = document.querySelectorAll(
+        '.mp-card, .cert-card, .skills__data, .qualification__data, ' +
+        '.services__content, .project-card, .about__info div'
+    );
+
+    if (!('IntersectionObserver' in window)) {
+        revealItems.forEach(el => el.classList.add('sr-visible'));
+        return;
+    }
+
+    revealItems.forEach((el, i) => {
+        el.classList.add('sr-hidden');
+        el.style.transitionDelay = `${(i % 6) * 80}ms`;
+    });
+
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('sr-hidden');
+                entry.target.classList.add('sr-visible');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach(el => obs.observe(el));
+})();
+
+/*==================== MOUSE SPOTLIGHT / CARD GLOW ====================*/
+;(function() {
+    const glowCards = document.querySelectorAll('.mp-card, .cert-card');
+
+    glowCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            card.classList.add('glow-active');
+        });
+        card.addEventListener('mouseleave', () => {
+            card.classList.remove('glow-active');
+        });
+    });
+})();
+
+/*==================== 3D TILT ON HOVER (mp-card--accent) ====================*/
+;(function() {
+    const tiltCards = document.querySelectorAll('.mp-card--accent');
+
+    tiltCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width  - 0.5;
+            const y = (e.clientY - rect.top)  / rect.height - 0.5;
+            card.style.transform = `perspective(600px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-5px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
+})();
 
 /*==================== CHAT WIDGET ====================*/
 function toggleChat() {
@@ -359,8 +591,8 @@ const portfolioData = {
     ],
     
     stats: {
-        experience: "06 Months",
-        projects: "10+",
+        experience: "1+ Year",
+        projects: "12+",
         companies: "02"
     }
 };
