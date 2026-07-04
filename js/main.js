@@ -1,3 +1,357 @@
+/*==================== THREE.JS 3D BACKGROUND ENGINE (ADVANCED DIGITAL UNIVERSE) ====================*/
+;(function() {
+    const canvas = document.getElementById("three-bg-canvas");
+    if (!canvas) return;
+
+    if (typeof THREE === 'undefined') return;
+
+    // Scene Setup
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Group to hold all 3D components
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // 1. Digital Perspective Matrix Grid at the bottom
+    const gridHelper = new THREE.GridHelper(140, 70, 0x6366f1, 0x3b3b4f);
+    gridHelper.position.y = -9;
+    gridHelper.position.z = -5;
+    gridHelper.rotation.x = 0.05;
+    scene.add(gridHelper);
+
+
+    // 3. Floating Neon Outlined Code Cubes
+    const cubes = [];
+    const cubeMat = new THREE.MeshBasicMaterial({
+        color: 0x06b6d4,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.12
+    });
+    
+    for (let i = 0; i < 4; i++) {
+        const size = 1.2 + Math.random() * 1.5;
+        const cube = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), cubeMat);
+        cube.position.set(
+            (Math.random() - 0.5) * 25,
+            (Math.random() - 0.5) * 15,
+            -12 - Math.random() * 5
+        );
+        cube.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+        group.add(cube);
+        cubes.push({
+            mesh: cube,
+            rotSpeedX: 0.005 * (i + 1),
+            rotSpeedY: 0.003 * (i + 1),
+            floatSpeed: 0.004 * (i + 1),
+            floatDir: Math.random() > 0.5 ? 1 : -1
+        });
+    }
+
+    // ==================== 3D FLOATING AI/ML SYMBOLS & EMOJIS ====================
+    // Text canvas helper to generate high-res textures
+    function createTextTexture(text, isEmoji = false) {
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = 256;
+        tempCanvas.height = 256;
+        const tempCtx = tempCanvas.getContext('2d');
+        
+        tempCtx.clearRect(0, 0, 256, 256);
+        
+        if (isEmoji) {
+            tempCtx.font = '120px "Outfit", sans-serif';
+            tempCtx.textAlign = 'center';
+            tempCtx.textBaseline = 'middle';
+            tempCtx.fillText(text, 128, 128);
+        } else {
+            // Neon glowing cyber math symbols
+            tempCtx.font = 'bold 36px monospace';
+            tempCtx.fillStyle = '#6366f1';
+            tempCtx.shadowColor = '#6366f1';
+            tempCtx.shadowBlur = 12;
+            tempCtx.textAlign = 'center';
+            tempCtx.textBaseline = 'middle';
+            tempCtx.fillText(text, 128, 128);
+        }
+        
+        const tex = new THREE.CanvasTexture(tempCanvas);
+        return tex;
+    }
+
+    const floatingElements = [];
+    const aiEmojis = ['🧠', '🤖', '💻', '📊', '⚡', '⚙️', '🧬', '🖥️', '📡', '💡'];
+    const mlSymbols = [
+        'y=σ(Wx+b)', 'ReLU', 'SGD', 'CNN', 'LLM', 'f(x)', '∇L', 'ŷ', 'RNN',
+        'PyTorch', 'Tensor', 'Backprop', 'Weights', 'Bias', 'Loss', 'Epochs'
+    ];
+
+    // Create Emoji Sprites
+    aiEmojis.forEach((emoji, i) => {
+        const texture = createTextTexture(emoji, true);
+        const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, opacity: 0.16 });
+        const sprite = new THREE.Sprite(spriteMat);
+        
+        // Scatter in space
+        sprite.position.set(
+            (Math.random() - 0.5) * 28,
+            (Math.random() - 0.5) * 18,
+            -8 - Math.random() * 6
+        );
+        const scale = 1.0 + Math.random() * 0.8;
+        sprite.scale.set(scale, scale, 1);
+        group.add(sprite);
+
+        floatingElements.push({
+            mesh: sprite,
+            floatSpeed: 0.003 + Math.random() * 0.003,
+            floatOffset: Math.random() * Math.PI * 2,
+            type: 'emoji'
+        });
+    });
+
+    // Create ML Symbol Sprites
+    mlSymbols.forEach((sym, i) => {
+        const texture = createTextTexture(sym, false);
+        const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, opacity: 0.22 });
+        const sprite = new THREE.Sprite(spriteMat);
+        
+        sprite.position.set(
+            (Math.random() - 0.5) * 30,
+            (Math.random() - 0.5) * 20,
+            -10 - Math.random() * 5
+        );
+        sprite.scale.set(3.5, 3.5, 1);
+        group.add(sprite);
+
+        floatingElements.push({
+            mesh: sprite,
+            floatSpeed: 0.002 + Math.random() * 0.003,
+            floatOffset: Math.random() * Math.PI * 2,
+            type: 'symbol'
+        });
+    });
+
+    // 4. AI Constellation Node Particles with Physics offsets
+    const maxParticles = 160;
+    const particlePositions = new Float32Array(maxParticles * 3);
+    const particleData = [];
+
+    // Scatter nodes in space
+    for (let i = 0; i < maxParticles; i++) {
+        const x = (Math.random() - 0.5) * 32;
+        const y = (Math.random() - 0.5) * 22;
+        const z = (Math.random() - 0.5) * 22 - 6;
+
+        particlePositions[i * 3] = x;
+        particlePositions[i * 3 + 1] = y;
+        particlePositions[i * 3 + 2] = z;
+
+        particleData.push({
+            baseX: x,
+            baseY: y,
+            baseZ: z,
+            // current offset speed
+            vx: (Math.random() - 0.5) * 0.015,
+            vy: (Math.random() - 0.5) * 0.015,
+            vz: (Math.random() - 0.5) * 0.015,
+            // spring offsets
+            offsetX: 0,
+            offsetY: 0,
+            offsetZ: 0
+        });
+    }
+
+    const particlesGeom = new THREE.BufferGeometry();
+    particlesGeom.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+
+    const particlesMat = new THREE.PointsMaterial({
+        size: 0.16,
+        color: 0x6366f1,
+        transparent: true,
+        opacity: 0.85,
+        sizeAttenuation: true
+    });
+
+    const nodePoints = new THREE.Points(particlesGeom, particlesMat);
+    group.add(nodePoints);
+
+    // 5. Proximity Connection Lines
+    const maxConnections = maxParticles * 5;
+    const linePositions = new Float32Array(maxConnections * 2 * 3);
+    const lineColors = new Float32Array(maxConnections * 2 * 3);
+
+    const lineGeom = new THREE.BufferGeometry();
+    lineGeom.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+    lineGeom.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
+
+    const lineMat = new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.28,
+        blending: THREE.AdditiveBlending
+    });
+
+    const connectionsLines = new THREE.LineSegments(lineGeom, lineMat);
+    group.add(connectionsLines);
+
+    camera.position.z = 10;
+
+    // Mouse coordinates tracking relative to 3D space projection
+    let mouseX = 0;
+    let mouseY = 0;
+    let projMouseX = 0;
+    let projMouseY = 0;
+
+    window.addEventListener("mousemove", e => {
+        mouseX = (e.clientX / window.innerWidth) - 0.5;
+        mouseY = (e.clientY / window.innerHeight) - 0.5;
+        // Project mouse coordinates roughly onto the 3D plane at z=-6
+        projMouseX = mouseX * 36;
+        projMouseY = -mouseY * 26;
+    });
+
+    // Handle Window Resize
+    window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    let frame = 0;
+
+    // Animation Loop
+    function animate() {
+        requestAnimationFrame(animate);
+        frame += 0.015;
+
+        const positions = particlesGeom.attributes.position.array;
+        const linePos = lineGeom.attributes.position.array;
+        const lineCol = lineGeom.attributes.color.array;
+
+
+        // 2. Rotate and float the Neon Code Cubes
+        cubes.forEach(c => {
+            c.mesh.rotation.x += c.rotSpeedX;
+            c.mesh.rotation.y += c.rotSpeedY;
+            c.mesh.position.y += c.floatSpeed * c.floatDir;
+            
+            // reverse direction if limits are crossed
+            if (Math.abs(c.mesh.position.y) > 12) c.floatDir *= -1;
+        });
+
+        // 3. Float the AI Emojis and ML Symbols
+        floatingElements.forEach(el => {
+            el.mesh.position.y += Math.sin(frame + el.floatOffset) * el.floatSpeed;
+            // Add subtle tilt variation to symbols
+            if (el.type === 'symbol') {
+                el.mesh.material.opacity = 0.22 + Math.sin(frame * 0.5 + el.floatOffset) * 0.05;
+            }
+        });
+
+        // 3. Constellation Node Physics (Proximity repulsion + Spring back)
+        for (let i = 0; i < maxParticles; i++) {
+            const data = particleData[i];
+
+            // base orbit drift
+            data.baseX += data.vx;
+            data.baseY += data.vy;
+            data.baseZ += data.vz;
+
+            // bounce limits
+            if (Math.abs(data.baseX) > 20) data.vx *= -1;
+            if (Math.abs(data.baseY) > 14) data.vy *= -1;
+            if (data.baseZ > 2 || data.baseZ < -18) data.vz *= -1;
+
+            // calculate distance to cursor coordinates
+            const dx = data.baseX + data.offsetX - projMouseX;
+            const dy = data.baseY + data.offsetY - projMouseY;
+            const distToMouse = Math.sqrt(dx * dx + dy * dy);
+
+            // Repulsion force threshold
+            const repelRange = 6.0;
+            if (distToMouse < repelRange) {
+                const force = (repelRange - distToMouse) / repelRange;
+                const angle = Math.atan2(dy, dx);
+                // Push offset away
+                data.offsetX += Math.cos(angle) * force * 0.35;
+                data.offsetY += Math.sin(angle) * force * 0.35;
+            } else {
+                // spring back offset to zero (90% damping)
+                data.offsetX *= 0.9;
+                data.offsetY *= 0.9;
+            }
+
+            // update render positions array
+            positions[i * 3] = data.baseX + data.offsetX;
+            positions[i * 3 + 1] = data.baseY + data.offsetY;
+            positions[i * 3 + 2] = data.baseZ;
+        }
+        particlesGeom.attributes.position.needsUpdate = true;
+
+        // 4. Draw connecting lines dynamically based on node distance
+        let lineIdx = 0;
+        const connectDist = 5.2;
+
+        for (let i = 0; i < maxParticles; i++) {
+            const x1 = positions[i * 3];
+            const y1 = positions[i * 3 + 1];
+            const z1 = positions[i * 3 + 2];
+
+            for (let j = i + 1; j < maxParticles; j++) {
+                const x2 = positions[j * 3];
+                const y2 = positions[j * 3 + 1];
+                const z2 = positions[j * 3 + 2];
+
+                const dx = x1 - x2;
+                const dy = y1 - y2;
+                const dz = z1 - z2;
+                const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+                if (dist < connectDist) {
+                    // Set vertices
+                    linePos[lineIdx * 3] = x1;
+                    linePos[lineIdx * 3 + 1] = y1;
+                    linePos[lineIdx * 3 + 2] = z1;
+
+                    linePos[lineIdx * 3 + 3] = x2;
+                    linePos[lineIdx * 3 + 4] = y2;
+                    linePos[lineIdx * 3 + 5] = z2;
+
+                    const alpha = 1.0 - (dist / connectDist);
+                    
+                    // Node 1 color (glow pulse)
+                    lineCol[lineIdx * 3] = 0.38 * alpha; // R
+                    lineCol[lineIdx * 3 + 1] = 0.4 * alpha; // G
+                    lineCol[lineIdx * 3 + 2] = 0.94 * alpha; // B
+
+                    // Node 2 color
+                    lineCol[lineIdx * 3 + 3] = 0.65 * alpha; // R
+                    lineCol[lineIdx * 3 + 4] = 0.33 * alpha; // G
+                    lineCol[lineIdx * 3 + 5] = 0.96 * alpha; // B
+
+                    lineIdx += 2;
+                }
+            }
+        }
+
+        lineGeom.attributes.position.needsUpdate = true;
+        lineGeom.attributes.color.needsUpdate = true;
+        lineGeom.setDrawRange(0, lineIdx);
+
+        // Smooth camera tilt parallax panning
+        group.rotation.y += (mouseX * 0.18 - group.rotation.y) * 0.05;
+        group.rotation.x += (mouseY * 0.18 - group.rotation.x) * 0.05;
+
+        renderer.render(scene, camera);
+    }
+    animate();
+})();
+
 /*==================== MENU SHOW Y HIDDEN ====================*/
 const navMenu = document.getElementById('nav-menu'),
     navToggle = document.getElementById('nav-toggle'),
@@ -299,6 +653,25 @@ if (document.readyState === "loading") {
 } else {
     initCertFilter();
 }
+
+/*==================== BACKGROUND SHAPES PARALLAX ====================*/
+;(function() {
+    const floatingShapes = document.querySelectorAll(".floating-shape");
+    if (floatingShapes.length === 0) return;
+
+    window.addEventListener("mousemove", e => {
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+        
+        const pctX = (mouseX / window.innerWidth) - 0.5;
+        const pctY = (mouseY / window.innerHeight) - 0.5;
+        
+        floatingShapes.forEach((shape, i) => {
+            const factor = (i + 1) * 35; // distinct depth multiplier
+            shape.style.transform = `translate3d(${pctX * factor}px, ${pctY * factor}px, 0) rotate(${pctX * 25}deg)`;
+        });
+    });
+})();
 
 /*==================== CHANGE BACKGROUND HEADER ====================*/ 
 function scrollHeader(){
